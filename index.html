@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BudgetBeam — Separate Files</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <header>
+    <h1>BudgetBeam</h1>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button id="exportCsv" class="small">Export CSV</button>
+      <button id="resetAll" class="small">Reset</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid cols-3">
+      <div>
+        <div class="card">
+          <h2 style="margin:0 0 10px">Add transaction</h2>
+          <form id="txnForm">
+            <div class="row">
+              <div style="flex:1">
+                <label>Type</label>
+                <select id="type">
+                  <option value="expense">Expense</option>
+                  <option value="income">Income</option>
+                </select>
+              </div>
+              <div style="flex:1">
+                <label>Category</label>
+                <select id="category">
+                  <option>Food</option>
+                  <option>Transport</option>
+                  <option>Rent</option>
+                  <option>Salary</option>
+                  <option>Utilities</option>
+                  <option>Entertainment</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row">
+              <div style="flex:1">
+                <label>Amount</label>
+                <input id="amount" type="number" step="0.01" required />
+              </div>
+              <div style="flex:1">
+                <label>Date</label>
+                <input id="date" type="date" required />
+              </div>
+            </div>
+
+            <div style="margin-bottom:8px">
+              <label>Note (optional)</label>
+              <input id="note" type="text" />
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:center">
+              <button type="submit">Add</button>
+              <button type="button" id="updateBtn" style="display:none">Update</button>
+              <button type="button" id="cancelEdit" style="display:none">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3 style="margin:0">Transactions</h3>
+            <div class="filter-row">
+              <select id="filterType">
+                <option value="all">All</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+              <input id="search" placeholder="search note or category" />
+              <input id="fromDate" type="date" />
+              <input id="toDate" type="date" />
+            </div>
+          </div>
+
+          <div class="transactions" id="txnList"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3 style="margin:0 0 12px">Summary</h3>
+          <div class="cards-row">
+            <div class="stat card" style="min-width:120px">
+              <h3>Total Balance</h3>
+              <p id="balance">₹0.00</p>
+            </div>
+            <div class="stat card" style="min-width:120px">
+              <h3>Total Income</h3>
+              <p id="income">₹0.00</p>
+            </div>
+            <div class="stat card" style="min-width:120px">
+              <h3>Total Expense</h3>
+              <p id="expense">₹0.00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin:0 0 12px">Spending by Category</h3>
+          <canvas id="pieChart" height="240"></canvas>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin:0 0 8px">Budget</h3>
+          <form id="budgetForm">
+            <label>Monthly budget (all categories)</label>
+            <input id="budgetAmount" type="number" step="0.01" />
+            <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+              <button type="submit">Set Budget</button>
+              <div class="muted">Current month spent: <strong id="monthSpent">₹0.00</strong></div>
+            </div>
+          </form>
+          <div id="budgetAlert" style="margin-top:8px;display:none;padding:8px;border-radius:8px;background:#fff1f2;color:#9f1239">
+            You have exceeded your monthly budget.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3 style="margin:0 0 12px">Quick actions</h3>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button id="addSample" class="small">Add sample data</button>
+            <button id="downloadPdf" class="small">Export report (PDF not implemented)</button>
+            <div class="muted">Tip: Use search and date filters to find transactions quickly.</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin:0 0 8px">About</h3>
+          <p class="muted" style="margin:0;font-size:13px">
+            Separate-file version. Data saved in browser localStorage.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
